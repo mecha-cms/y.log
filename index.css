@@ -571,7 +571,3 @@ body > [role='alert'] {
 [role='doc-endnotes'] hr {
   display: none;
 }
-
-[role='doc-toc'] [role='heading']::before {
-  display: none;
-}
