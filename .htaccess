@@ -1,7 +1,7 @@
 <Files 'index.css'>
-  Allow from all
+  Require all granted
 </Files>
 
 <Files 'index.min.css'>
-  Allow from all
+  Require all granted
 </Files>
