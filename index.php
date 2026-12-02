@@ -13,7 +13,7 @@ $data[] = \Pages::from((function ($folder, $of) {
     $traces = \explode('/', \trim($of, '/'));
     while ($trace = \array_shift($traces)) {
         $folder .= \D . $trace;
-        if ($file = \exist($folder . '.{' . \x\page\x() . '}', 1)) {
+        if ($file = \exist($folder . '.{' . \x\page\seek() . '}', 1)) {
             $r[] = $file;
         }
     }
@@ -28,4 +28,4 @@ if (null !== \State::get('x.markdown') && !\State::get('x.page.lot.type')) {
 }
 
 // Add CSS file to the `<head>` section…
-\Asset::set('index' . (\defined("\\TEST") && \TEST ? '.' : '.min.') . 'css', 20);
+\Asset::set(__DIR__ . D . 'index' . (\defined("\\TEST") && \TEST ? '.' : '.min.') . 'css', 20);
