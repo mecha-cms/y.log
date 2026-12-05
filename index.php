@@ -13,7 +13,7 @@ $data[] = \Pages::from((function ($folder, $of) {
     $traces = \explode('/', \trim($of, '/'));
     while ($trace = \array_shift($traces)) {
         $folder .= \D . $trace;
-        if ($file = \exist($folder . '.{' . \x\page\seek() . '}', 1)) {
+        if ($file = \exist($folder . '.{' . \x\page\x() . '}', 1)) {
             $r[] = $file;
         }
     }
