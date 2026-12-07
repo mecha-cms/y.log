@@ -6,7 +6,9 @@
     <?php if ($s = w($page->description ?? $site->description ?? "")): ?>
       <meta content="<?= $s; ?>" name="description">
     <?php endif; ?>
-    <meta content="<?= eat($page->author); ?>" name="author">
+    <?php if ($s = w($page->author ?? $page->user ?? "")): ?>
+      <meta content="<?= $s; ?>" name="author">
+    <?php endif; ?>
     <title>
       <?= w($t->reverse()); ?>
     </title>
@@ -17,20 +19,24 @@
     <?= self::alert(); ?>
     <div>
       <header>
-        <h1>
-          <?php if ($site->is('home')): ?>
-            <a aria-current="page">
-              <?= $site->title; ?>
-            </a>
-          <?php else: ?>
-            <a href="<?= eat($link->home); ?>">
-              <?= $site->title; ?>
-            </a>
-          <?php endif; ?>
-        </h1>
-        <p>
-          <?= $site->description; ?>
-        </p>
+        <?php if ($s = $site->title): ?>
+          <h1>
+            <?php if ($site->is('home')): ?>
+              <a aria-current="page">
+                <?= $s; ?>
+              </a>
+            <?php else: ?>
+              <a href="<?= eat($link->home); ?>">
+                <?= $s; ?>
+              </a>
+            <?php endif; ?>
+          </h1>
+        <?php endif; ?>
+        <?php if ($s = $site->description): ?>
+          <p>
+            <?= $s; ?>
+          </p>
+        <?php endif; ?>
         <nav aria-label="<?= i('Navigation'); ?>">
           <ul>
             <li>
@@ -71,7 +77,7 @@
               <?php endif; ?>
               <?php if ($site->has('parent')): ?>
                 <p>
-                  <time datetime="<?= eat($page->time->format('c')); ?>">
+                  <time datetime="<?= eat($page->time->f('c')); ?>">
                     <?= $page->time('%A, %B %d, %Y'); ?>
                   </time>
                 </p>
@@ -92,7 +98,7 @@
               <?php endif; ?>
             </article>
           <?php else: ?>
-            <article id="page:0">
+            <article>
               <h2>
                 <?= i('Error'); ?>
               </h2>
