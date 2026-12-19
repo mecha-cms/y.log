@@ -3,7 +3,7 @@
 use Asset, Pages, State;
 use const D, LOT, TEST;
 use const EXTR_SKIP;
-use function _exist, _global, x\page\x;
+use function _exist, _top, x\page\x;
 use function array_shift, defined, explode, trim;
 
 // Create site link data to be used in navigation
