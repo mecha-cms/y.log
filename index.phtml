@@ -57,7 +57,7 @@
                     <?= $o->title; ?>
                   </a>
                 <?php else: ?>
-                  <a href="<?= eat(first($o->links ?? []) ?? ($o->link . (q($o->children) ? '/1' : ""))); ?>">
+                  <a href="<?= eat($o->links?->first ?? ($o->link . (q($o->children) ? '/1' : ""))); ?>">
                     <?= $o->title; ?>
                   </a>
                 <?php endif ?>
@@ -89,7 +89,7 @@
                   <?= i('No %s yet.', 'content'); ?>
                 </p>
               <?php endif; ?>
-              <?php if ($s = first($page->links ?? [])): ?>
+              <?php if ($s = $page->links?->first): ?>
                 <p>
                   <a href="<?= eat($s); ?>" rel="nofollow" target="_blank">
                     <?= i('Link'); ?> &#x21e2;
@@ -129,7 +129,7 @@
                   <article id="page:<?= eat($page->id); ?>">
                     <?php if ($s = $page->title): ?>
                       <h3>
-                        <?php if ($ss = first($page->links ?? [])): ?>
+                          <?php if ($ss = $page->links?->first): ?>
                           <a href="<?= eat($ss); ?>" rel="nofollow" target="_blank">
                             <?= $s; ?> &#x21e2;
                           </a>
